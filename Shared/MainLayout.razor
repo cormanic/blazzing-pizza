@@ -3,12 +3,12 @@
 <div id="app">
 
   <header class="top-bar">
-    <button type="button" class="logo btn btn-link p-0" aria-label="Show learning message" title="Show learning message" onclick="window.blazingPizzaShowLearningToast && window.blazingPizzaShowLearningToast()">
+    <button type="button" class="logo btn btn-link p-0" aria-label="Show learning message" title="Show learning message" @onclick="ShowLearningToast">
       <img src="img/logo.svg" alt="Blazing Pizza logo" />
     </button>
 
-    <div id="learning-toast" class="p-3" style="position: absolute; top: 0; left: 50%; transform: translateX(-50%); z-index: 1080; display: none;">
-      <div class="toast" role="alert" aria-live="polite" aria-atomic="true">
+    <div class="p-3" style="position: absolute; top: 0; left: 50%; transform: translateX(-50%); z-index: 1080; display: @(_showToast ? "block" : "none");">
+      <div class="toast show" role="alert" aria-live="polite" aria-atomic="true">
         <div class="toast-body">Learning is fun</div>
       </div>
     </div>
@@ -33,3 +33,22 @@
   </footer>
 
 </div>
+
+@code {
+    private bool _showToast;
+    private CancellationTokenSource _hideCts = new();
+
+    private async Task ShowLearningToast()
+    {
+        await _hideCts.CancelAsync();
+        _hideCts = new CancellationTokenSource();
+
+        _showToast = true;
+        try
+        {
+            await Task.Delay(5000, _hideCts.Token);
+            _showToast = false;
+        }
+        catch (TaskCanceledException) { }
+    }
+}

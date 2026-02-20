@@ -28,27 +28,7 @@
         <a class="dismiss">🗙</a>
     </div>
 
-    <script>
-        (function () {
-            var hideTimer = null;
-
-            window.blazingPizzaShowLearningToast = function () {
-                var container = document.getElementById('learning-toast');
-                if (!container) return;
-
-                container.style.display = 'block';
-
-                if (hideTimer) {
-                    clearTimeout(hideTimer);
-                }
-
-                hideTimer = setTimeout(function () {
-                    container.style.display = 'none';
-                }, 5000);
-            };
-        })();
-    </script>
-
+    <script src="js/blazingPizzaLearningToast.js"></script>
     <script src="_framework/blazor.server.js"></script>
 </body>
 </html>
